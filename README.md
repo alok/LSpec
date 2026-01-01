@@ -86,6 +86,15 @@ def main := lspecIO $ .ofList [
   ]
 ```
 
+If you don't need CLI filtering, you can use the convenience wrapper:
+
+```lean
+def main := lspecMain $ .ofList [
+    ("aa", aaSuite),
+    ("bb", bbSuite)
+  ]
+```
+
 Once such `main` function is defined, its respective executable can be tagged as the `@[test_driver]` in the lakefile.
 For further information, inspect the docstring of `lspecIO`.
 

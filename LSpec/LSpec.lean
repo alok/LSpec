@@ -216,6 +216,14 @@ def lspecIO (map : HashMap String (List TestSeq)) (args : List String) : IO UInt
   return 1
 
 /--
+Runs all test suites without CLI filtering.
+
+This is a convenience wrapper for environments where CLI args are not available.
+-/
+def lspecMain (map : Std.HashMap String (List TestSeq)) : IO UInt32 :=
+  lspecIO map []
+
+/--
 Runs a sequence of tests that are created from a `List α` and a function
 `α → IO TestSeq`. Instead of creating all tests and running them consecutively,
 this function alternates between test creation and test execution.
